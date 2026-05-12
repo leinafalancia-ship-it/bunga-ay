@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Untuk Ayy, dari Mitsuki 💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #fdecec, #fff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    text-align:center;
+    position:relative;
+}
+
+.container{
+    background:white;
+    width:90%;
+    max-width:380px;
+    padding:35px 25px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    animation:fadeIn 1.5s ease;
+    z-index:2;
+}
+
+h1{
+    color:#c45b7a;
+    margin-bottom:20px;
+}
+
+p{
+    color:#555;
+    line-height:1.8;
+    min-height:90px;
+    transition:0.5s;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 24px;
+    border:none;
+    border-radius:12px;
+    background:#c45b7a;
+    color:white;
+    cursor:pointer;
+    font-size:15px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#a94462;
+    transform:scale(1.05);
+}
+
+.flower{
+    position:absolute;
+    top:-50px;
+    font-size:24px;
+    animation:fall linear forwards;
+    opacity:0.8;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.fade{
+    animation:textFade 0.5s;
+}
+
+@keyframes textFade{
+    from{
+        opacity:0;
+    }
+    to{
+        opacity:1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Untuk Ayy 💖</h1>
+
+    <p id="text">
+        aku nggak tau harus mulai dari mana...  
+        tapi yang jelas, aku bersyukur banget punya kamu 🤍
+    </p>
+
+    <button id="btn" onclick="nextText()">
+        lanjut ➜
+    </button>
+</div>
+
+<audio autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8d6b1e8d3.mp3?filename=romantic-piano-110624.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const texts = [
+"aku tau kamu kuat, tapi aku juga tau kamu capek…",
+"dan di setiap capekmu itu, aku selalu berharap aku bisa jadi tempat kamu pulang 🤍",
+"mungkin aku nggak selalu sempurna… tapi aku selalu berusaha buat kamu",
+"terima kasih ya, sudah bertahan sejauh ini…",
+"dan kalau suatu hari kamu ragu…",
+"ingat ya, ada aku yang selalu sayang sama kamu 🤍",
+"— mitsuki 💖"
+];
+
+let i = 0;
+
+function nextText(){
+    const text = document.getElementById("text");
+    const btn = document.getElementById("btn");
+
+    if(i < texts.length){
+        text.classList.remove("fade");
+
+        setTimeout(() => {
+            text.innerText = texts[i];
+            text.classList.add("fade");
+            i++;
+
+            if(i === texts.length){
+                btn.innerText = "selesai 💖";
+            }
+        }, 100);
+    }else{
+        btn.style.display = "none";
+    }
+}
+
+// bunga jatuh
+function createFlower(){
+    const flower = document.createElement("div");
+
+    flower.classList.add("flower");
+    flower.innerText = "🌸";
+
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.fontSize = (Math.random() * 10 + 20) + "px";
+    flower.style.animationDuration = (Math.random() * 4 + 4) + "s";
+
+    document.body.appendChild(flower);
+
+    setTimeout(() => {
+        flower.remove();
+    }, 8000);
+}
+
+setInterval(createFlower, 400);
+</script>
+
+</body>
+</html>
